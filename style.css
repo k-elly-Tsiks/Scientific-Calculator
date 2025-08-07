@@ -1,0 +1,131 @@
+/* general page styles */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(120deg, #ffd6e8, #f6f6ff);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+  transition: background 0.3s;
+}
+
+/* animation for shifting background gradient */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* dark mode background */
+.dark-mode {
+  background: radial-gradient(circle at top left, #2d2d2d, #1a1a1a);
+}
+
+/* theme toggle button(moon/sun button) */
+.theme-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 99;
+  background: #fff;
+  color: #333;
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* toggle button color changes in dark mode */
+.dark-mode .theme-toggle {
+  background: #333;
+  color: #fff;
+}
+
+/* calculator box */
+.calculator {
+  width: 90%;
+  max-width: 400px;
+  margin: 100px auto;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  animation: fadeInUp 1s ease forwards;
+  opacity: 0;
+}
+
+/* animation when calculator loads in */
+@keyframes fadeInUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* dark mode version of the calculator box */
+.dark-mode .calculator {
+  background: rgba(50, 50, 50, 0.6);
+}
+
+/* displays(input field) */
+#display {
+  width: 95%;
+  height: 50px;
+  font-size: 1.4rem;
+  border: none;
+  padding: 10px;
+  text-align: right;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  background: #fff;
+}
+
+/* in dark mode, display has darker background */
+.dark-mode #display {
+  background: #444;
+  color: #fff;
+}
+
+/* button grid */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+/* individual buttons */
+button {
+  padding: 15px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 12px;
+  background: #e36da1;
+  color: white;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.3s;
+}
+
+/* button press animation effect */
+button:active {
+  transform: scale(0.95);
+  background-color: #ff8ccf;
+}
+
+/* scientific function buttons */
+
+button.scientific {
+  background: #b94b8d;
+}
+
+/* dark mode button colors */
+
+.dark-mode button {
+  background: #555;
+}
+
+.dark-mode .scientific {
+  background: #883f88;
+}
+
